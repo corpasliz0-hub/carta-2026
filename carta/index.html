@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Amor para 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f9f0ff, #ffe6f2);
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #d32f2f;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .envelope-container {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            margin-bottom: 40px;
+            cursor: pointer;
+        }
+        
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transition: transform 0.5s ease;
+        }
+        
+        .envelope:hover {
+            transform: translateY(-5px);
+        }
+        
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 110px solid #f5f5f5;
+            z-index: 3;
+            transform-origin: top;
+            transition: transform 0.8s ease;
+        }
+        
+        .envelope-body {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 140px;
+            background-color: #ffffff;
+            z-index: 1;
+        }
+        
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff6b6b;
+            font-size: 18px;
+            opacity: 0.7;
+            z-index: 2;
+        }
+        
+        .heart-1 { top: 30px; left: 50px; }
+        .heart-2 { top: 60px; right: 60px; }
+        .heart-3 { bottom: 50px; left: 80px; }
+        .heart-4 { bottom: 70px; right: 40px; }
+        .heart-5 { top: 40px; left: 140px; }
+        
+        .seal {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: #d32f2f;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 24px;
+            z-index: 4;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+            font-size: 1.1rem;
+            transition: opacity 0.5s;
+        }
+        
+        .letter {
+            width: 90%;
+            max-width: 600px;
+            background-color: #fff9fb;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+            display: none;
+            position: relative;
+            border: 1px solid #ffebee;
+        }
+        
+        .letter.visible {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+        
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px dotted #ffcdd2;
+            padding-bottom: 15px;
+        }
+        
+        .letter-header h2 {
+            color: #d32f2f;
+            font-size: 2rem;
+        }
+        
+        .letter-date {
+            color: #666;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        
+        .letter-content {
+            line-height: 1.8;
+            color: #444;
+            font-size: 1.1rem;
+        }
+        
+        .letter-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .letter-signature {
+            margin-top: 40px;
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #d32f2f;
+        }
+        
+        .letter-heart {
+            position: absolute;
+            color: #ffcdd2;
+            font-size: 24px;
+            opacity: 0.3;
+        }
+        
+        .letter-heart-1 { top: 20px; left: 20px; }
+        .letter-heart-2 { top: 20px; right: 20px; }
+        .letter-heart-3 { bottom: 20px; left: 20px; }
+        .letter-heart-4 { bottom: 20px; right: 20px; }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #d32f2f;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .close-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        @media (max-width: 600px) {
+            .envelope-container {
+                width: 280px;
+                height: 190px;
+            }
+            
+            .envelope-flap {
+                border-left: 140px solid transparent;
+                border-right: 140px solid transparent;
+                border-top: 95px solid #f5f5f5;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .letter {
+                padding: 30px 20px;
+            }
+        }
+        
+        /* Animación de latido para los corazones */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .heart {
+            animation: heartbeat 2s infinite;
+        }
+        
+        .heart-2 { animation-delay: 0.5s; }
+        .heart-3 { animation-delay: 1s; }
+        .heart-4 { animation-delay: 1.5s; }
+        .heart-5 { animation-delay: 0.8s; }
+        
+        .fade-out {
+            opacity: 0;
+        }
+    
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Carta para 2026</h1>
+        
+        <div class="envelope-container">
+            <div class="envelope" id="envelope">
+                <div class="envelope-front">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body"></div>
+                    
+                    <!-- Corazones sutiles en el sobre -->
+                    <div class="heart heart-1"><i class="fas fa-heart"></i></div>
+                    <div class="heart heart-2"><i class="fas fa-heart"></i></div>
+                    <div class="heart heart-3"><i class="fas fa-heart"></i></div>
+                    <div class="heart heart-4"><i class="fas fa-heart"></i></div>
+                    <div class="heart heart-5"><i class="fas fa-heart"></i></div>
+                    
+                    <div class="seal">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <p class="instructions" id="instructions">Haz clic en el sobre para abrir la carta</p>
+        
+        <div class="letter" id="letter">
+            <button class="close-btn" id="closeBtn">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <!-- Corazones decorativos en la carta -->
+            <div class="letter-heart letter-heart-1"><i class="fas fa-heart"></i></div>
+            <div class="letter-heart letter-heart-2"><i class="fas fa-heart"></i></div>
+            <div class="letter-heart letter-heart-3"><i class="fas fa-heart"></i></div>
+            <div class="letter-heart letter-heart-4"><i class="fas fa-heart"></i></div>
+            
+            <div class="letter-header">
+                <h2>Mi Amor</h2>
+                <div class="letter-date">1 de enero, 2026</div>
+            </div>
+            
+            <div class="letter-content">
+                <p>En este nuevo año quiero recordarte lo orgullosa que estoy de ti, de cada logro que conseguiste el año que pasó y de todos los que están por venir. Deseo con todo mi corazón ser parte de este nuevo comienzo que estás a punto de vivir: amarte cada día más, apoyarte en cada uno de tus planes y estar ahí para ti siempre que me necesites.</p>
+                
+                <p>Sé que hemos tenido muchas pruebas y dificultades, pero hemos podido enfrentarnos a todas. Estoy dispuesta a seguir luchando por nuestro amor y por un hermoso futuro juntos, y sé que con la ayuda de Dios todo lo podremos vencer.</p>
+                
+                <p>Gracias a ti he aprendido a ser una mejor mujer. Me enseñaste lo que es amar sinceramente, me demostraste que también puedo ser amada y me regalaste enseñanzas valiosas que llevo conmigo en mi día a día. Siempre estaré agradecida con Dios por darme el privilegio de estar en tu vida, así como tú en la mía.</p>
+                
+                <p>Gracias por cada esfuerzo y cada sacrificio que has hecho por mí. Te admiro profundamente, y no solo yo: muchos te admiran por tener un corazón tan noble y desinteresado. Eso es lo que más me gusta de ti. Nunca cambies eso que te hace tan único, inigualable e insuperable.</p>
+                
+                <p>Le pido a Dios que te cuide en este nuevo año, que tus sueños se cumplan, que tus metas se hagan realidad y que nunca pierdas esa perseverancia que te caracteriza. Y que Dios me siga permitiendo estar a tu lado en este nuevo año.</p>
+                
+                <p>Feliz 2026, mi amor.</p>
+            </div>
+            
+            <div class="letter-signature">
+                Con todo mi amor
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const letter = document.getElementById('letter');
+        const instructions = document.getElementById('instructions');
+        const closeBtn = document.getElementById('closeBtn');
+        
+        envelope.addEventListener('click', openEnvelope);
+        closeBtn.addEventListener('click', closeLetter);
+        
+        function openEnvelope() {
+            // Abrir el sobre
+            envelope.classList.add('open');
+            
+            // Ocultar las instrucciones
+            instructions.classList.add('fade-out');
+            
+            // Mostrar la carta después de un breve retraso
+            setTimeout(() => {
+                letter.classList.add('visible');
+            }, 800);
+        }
+        
+        function closeLetter() {
+            // Cerrar la carta
+            letter.classList.remove('visible');
+            
+            // Cerrar el sobre
+            envelope.classList.remove('open');
+            
+            // Mostrar las instrucciones nuevamente
+            setTimeout(() => {
+                instructions.classList.remove('fade-out');
+            }, 500);
+        }
+        
+        // También permitir cerrar la carta haciendo clic fuera de ella
+        letter.addEventListener('click', function(event) {
+            if (event.target === letter) {
+                closeLetter();
+            }
+        });
+    </script>
+</body>
+</html>
